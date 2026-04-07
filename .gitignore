@@ -1,0 +1,8 @@
+.env
+.env.local
+.env.*.local
+.cooldown.json
+usage.jsonl
+*.log
+.DS_Store
+node_modules/

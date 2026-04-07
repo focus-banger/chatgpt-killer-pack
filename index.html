@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>LLM Free Keys — Setup</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 20px 80px;
+    font-family: -apple-system, "SF Pro Display", system-ui, sans-serif;
+    background: #0b0d10; color: #e8eaed;
+    max-width: 1100px; margin-inline: auto;
+  }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .sub { color: #9aa0a6; margin-bottom: 32px; font-size: 14px; }
+  .grid {
+    display: grid; gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  }
+  .card {
+    background: #15181c; border: 1px solid #232830; border-radius: 12px;
+    padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: #3b4250; }
+  .card.done { border-color: #2e7d4f; background: #102017; }
+  .card.priority { border-color: #d4a017; }
+  .card h3 { margin: 0; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .badge {
+    font-size: 10px; padding: 2px 6px; border-radius: 4px;
+    background: #232830; color: #9aa0a6; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .badge.top { background: #d4a017; color: #1a1200; }
+  .badge.ok  { background: #2e7d4f; color: #fff; }
+  .badge.eu  { background: #4a3a8a; color: #fff; }
+  .meta { color: #9aa0a6; font-size: 12px; line-height: 1.5; }
+  .models { color: #c7cad1; font-size: 12px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    flex: 1; min-width: 0;
+    padding: 9px 12px; border-radius: 8px; border: 1px solid #2c323b;
+    background: #1c2026; color: #e8eaed; font-size: 13px; cursor: pointer;
+    text-decoration: none; text-align: center; font-weight: 500;
+    transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: #252a32; border-color: #3b4250; }
+  .btn.go { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+  .btn.go:hover { background: #2978f2; }
+  .var { font-family: ui-monospace, "SF Mono", monospace; font-size: 11px; color: #6b7280; }
+  .header-actions { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+  .legend { color: #9aa0a6; font-size: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #232830; }
+  code { background: #1c2026; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<h1>LLM Free Keys — Setup</h1>
+<p class="sub">12 providers avec free tier permanent. Source : <a href="https://github.com/mnfst/awesome-free-llm-apis" style="color:#6ea8fe">awesome-free-llm-apis</a>. Clique sur chaque "Signup" pour créer le compte, copie la clé dans <code>~/llm-free-keys/.env</code>, puis lance <code>./test-keys.sh</code>.</p>
+
+<div class="header-actions">
+  <button class="btn" onclick="navigator.clipboard.writeText('cd ~/llm-free-keys && nano .env'); this.textContent='Copié ✓'" >Copier : ouvrir le .env</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('cd ~/llm-free-keys && ./test-keys.sh'); this.textContent='Copié ✓'">Copier : tester toutes les clés</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('node ~/llm-free-keys/ask-llm.js --list'); this.textContent='Copié ✓'">Copier : lister providers actifs</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('node ~/llm-free-keys/ask-llm.js \&quot;Ta question\&quot;'); this.textContent='Copié ✓'">Copier : poser une question</button>
+</div>
+
+<div class="grid">
+
+  <!-- ────────── PRIORITÉ TOP ────────── -->
+
+  <div class="card priority">
+    <h3>Cerebras <span class="badge top">★ Volume max</span></h3>
+    <p class="meta">30 RPM · <b>14 400 RPD</b> · le plus généreux</p>
+    <p class="models">Llama 3.3 70B · Qwen3 235B · GPT-OSS-120B</p>
+    <div class="row">
+      <a class="btn go" href="https://cloud.cerebras.ai/" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('CEREBRAS_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">CEREBRAS_API_KEY</p>
+  </div>
+
+  <div class="card priority">
+    <h3>Groq <span class="badge top">★ Vitesse</span></h3>
+    <p class="meta">30 RPM · 1K RPD (14 400 pour Llama 3.1 8B)</p>
+    <p class="models">Llama 3.3 70B · Llama 4 Scout · Kimi K2</p>
+    <div class="row">
+      <a class="btn go" href="https://console.groq.com/keys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('GROQ_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">GROQ_API_KEY</p>
+  </div>
+
+  <div class="card priority">
+    <h3>Google Gemini <span class="badge top">★ Qualité</span></h3>
+    <p class="meta">5-15 RPM · 100-1K RPD</p>
+    <p class="models">Gemini 2.5 Pro · Flash · Flash-Lite</p>
+    <p class="meta" style="color:#d4a017">⚠ Pas dispo en EU/UK/CH (utiliser compte Google US/VPN)</p>
+    <div class="row">
+      <a class="btn go" href="https://aistudio.google.com/app/apikey" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('GEMINI_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">GEMINI_API_KEY</p>
+  </div>
+
+  <div class="card priority">
+    <h3>OpenRouter <span class="badge top">★ Hub multi</span></h3>
+    <p class="meta">20 RPM · 50 RPD (1K avec $10 crédits)</p>
+    <p class="models">DeepSeek R1 · Llama 3.3 70B · GPT-OSS-120B</p>
+    <div class="row">
+      <a class="btn go" href="https://openrouter.ai/keys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('OPENROUTER_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">OPENROUTER_API_KEY</p>
+  </div>
+
+  <!-- ────────── ACTIF ────────── -->
+
+  <div class="card done">
+    <h3>GitHub Models <span class="badge ok">✓ ACTIF</span></h3>
+    <p class="meta">10-15 RPM · 50-150 RPD · Token gh existant</p>
+    <p class="models">GPT-4o · Llama 3.3 70B · DeepSeek-R1</p>
+    <div class="row">
+      <a class="btn" href="https://github.com/marketplace/models" target="_blank">Marketplace</a>
+    </div>
+    <p class="var">GITHUB_TOKEN (auto via gh CLI)</p>
+  </div>
+
+  <!-- ────────── PROVIDER APIs ────────── -->
+
+  <div class="card">
+    <h3>Mistral AI <span class="badge eu">EU</span></h3>
+    <p class="meta">1 req/s · <b>1 milliard tokens/mois</b></p>
+    <p class="models">Mistral Large 3 · Small 3.1 · Ministral 8B</p>
+    <div class="row">
+      <a class="btn go" href="https://console.mistral.ai/api-keys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('MISTRAL_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">MISTRAL_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>Cohere</h3>
+    <p class="meta">20 RPM · 1K req/mois</p>
+    <p class="models">Command A · Command R+ · Aya Expanse 32B</p>
+    <div class="row">
+      <a class="btn go" href="https://dashboard.cohere.com/api-keys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('COHERE_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">COHERE_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>Zhipu AI</h3>
+    <p class="meta">Limites non documentées</p>
+    <p class="models">GLM-4.7-Flash · GLM-4.5-Flash · GLM-4.6V-Flash</p>
+    <div class="row">
+      <a class="btn go" href="https://open.bigmodel.cn/usercenter/apikeys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('ZHIPU_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">ZHIPU_API_KEY</p>
+  </div>
+
+  <!-- ────────── INFERENCE PROVIDERS ────────── -->
+
+  <div class="card">
+    <h3>NVIDIA NIM</h3>
+    <p class="meta">40 RPM</p>
+    <p class="models">Llama 3.3 70B · Mistral Large · Qwen3 235B</p>
+    <div class="row">
+      <a class="btn go" href="https://build.nvidia.com/explore/discover" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('NVIDIA_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">NVIDIA_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>Cloudflare Workers AI</h3>
+    <p class="meta">10 000 neurons/jour · 47+ modèles</p>
+    <p class="models">Llama 3.3 70B · Qwen QwQ 32B</p>
+    <div class="row">
+      <a class="btn go" href="https://dash.cloudflare.com/profile/api-tokens" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('CLOUDFLARE_API_TOKEN'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID</p>
+  </div>
+
+  <div class="card">
+    <h3>Hugging Face</h3>
+    <p class="meta">$0.10/mois en credits free</p>
+    <p class="models">Llama 3.3 70B · Qwen2.5 72B · Mistral 7B</p>
+    <div class="row">
+      <a class="btn go" href="https://huggingface.co/settings/tokens" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('HF_TOKEN'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">HF_TOKEN</p>
+  </div>
+
+  <div class="card">
+    <h3>SiliconFlow</h3>
+    <p class="meta"><b>1K RPM · 50K TPM</b></p>
+    <p class="models">Qwen3-8B · DeepSeek-R1-Distill · GLM-4.1V-9B</p>
+    <div class="row">
+      <a class="btn go" href="https://cloud.siliconflow.cn/account/ak" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('SILICONFLOW_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">SILICONFLOW_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>Kluster AI</h3>
+    <p class="meta">Limites non documentées</p>
+    <p class="models">DeepSeek-R1 · Llama 4 Maverick · Qwen3-235B</p>
+    <div class="row">
+      <a class="btn go" href="https://platform.kluster.ai/apikeys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('KLUSTER_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">KLUSTER_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>LLM7.io</h3>
+    <p class="meta">30 RPM (120 avec token)</p>
+    <p class="models">DeepSeek R1 · Flash-Lite · Qwen2.5 Coder</p>
+    <div class="row">
+      <a class="btn go" href="https://token.llm7.io" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('LLM7_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">LLM7_API_KEY</p>
+  </div>
+
+  <div class="card">
+    <h3>Ollama Cloud</h3>
+    <p class="meta">Light usage (GPU time) · pas OpenAI-compat</p>
+    <p class="models">DeepSeek-V3.2 · Qwen3.5 · Kimi-K2.5</p>
+    <div class="row">
+      <a class="btn go" href="https://ollama.com/settings/keys" target="_blank">Signup</a>
+      <button class="btn" onclick="navigator.clipboard.writeText('OLLAMA_API_KEY'); this.textContent='✓'">Copier var</button>
+    </div>
+    <p class="var">OLLAMA_API_KEY</p>
+  </div>
+
+</div>
+
+<div class="legend">
+  <p><b>Workflow recommandé :</b></p>
+  <p>1. Clique sur les 4 cartes ★ d'abord (Cerebras, Groq, Gemini, OpenRouter) — couverture max en 5 min<br>
+  2. Crée le compte (Google login si possible), copie la clé, colle dans <code>~/llm-free-keys/.env</code><br>
+  3. Lance <code>./test-keys.sh</code> pour valider toutes les clés d'un coup<br>
+  4. Pour utiliser : <code>node ~/llm-free-keys/ask-llm.js "ta question"</code> — le routeur choisit la meilleure clé dispo automatiquement</p>
+
+  <p><b>Économie estimée :</b> remplacer les appels OpenAI par les gratuits = ~$0 à la place de $20-100/mois selon usage.</p>
+</div>
+
+</body>
+</html>
