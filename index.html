@@ -2,7 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>LLM Free Keys — Setup</title>
+<title>ChatGPT Killer Pack — Focus Banger</title>
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<meta property="og:title" content="ChatGPT Killer Pack">
+<meta property="og:description" content="12 IA gratuites qui remplacent ChatGPT Plus. Setup en 5 min. Économise 300€/an.">
+<meta property="og:image" content="logo.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
   :root { color-scheme: dark; }
@@ -55,14 +60,20 @@
 </style>
 </head>
 <body>
-<h1>LLM Free Keys — Setup</h1>
-<p class="sub">12 providers avec free tier permanent. Source : <a href="https://github.com/mnfst/awesome-free-llm-apis" style="color:#6ea8fe">awesome-free-llm-apis</a>. Clique sur chaque "Signup" pour créer le compte, copie la clé dans <code>~/llm-free-keys/.env</code>, puis lance <code>./test-keys.sh</code>.</p>
+<div style="display:flex;align-items:center;gap:20px;margin-bottom:8px">
+  <img src="logo.jpg" alt="Focus Banger" width="72" height="72" style="border-radius:14px;box-shadow:0 4px 24px rgba(212,160,23,.25)">
+  <div>
+    <h1 style="margin:0">ChatGPT Killer Pack</h1>
+    <p style="margin:4px 0 0;color:#d4a017;font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:600">by Focus Banger</p>
+  </div>
+</div>
+<p class="sub">12 IA gratuites qui remplacent ChatGPT Plus. Économise <b>300€/an</b>, gagne en vitesse, plus jamais de downtime. Clique sur chaque "Signup" pour créer le compte (gratuit, login Google), copie la clé dans <code>.env</code>, puis lance <code>./test-keys.sh</code>. Source de la liste : <a href="https://github.com/mnfst/awesome-free-llm-apis" style="color:#6ea8fe">awesome-free-llm-apis</a>.</p>
 
 <div class="header-actions">
-  <button class="btn" onclick="navigator.clipboard.writeText('cd ~/llm-free-keys && nano .env'); this.textContent='Copié ✓'" >Copier : ouvrir le .env</button>
-  <button class="btn" onclick="navigator.clipboard.writeText('cd ~/llm-free-keys && ./test-keys.sh'); this.textContent='Copié ✓'">Copier : tester toutes les clés</button>
-  <button class="btn" onclick="navigator.clipboard.writeText('node ~/llm-free-keys/ask-llm.js --list'); this.textContent='Copié ✓'">Copier : lister providers actifs</button>
-  <button class="btn" onclick="navigator.clipboard.writeText('node ~/llm-free-keys/ask-llm.js \&quot;Ta question\&quot;'); this.textContent='Copié ✓'">Copier : poser une question</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('cp .env.example .env && nano .env'); this.textContent='Copié ✓'" >Copier : créer le .env</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('chmod +x test-keys.sh && ./test-keys.sh'); this.textContent='Copié ✓'">Copier : tester les clés</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('node ask-llm.js --list'); this.textContent='Copié ✓'">Copier : lister providers actifs</button>
+  <button class="btn" onclick="navigator.clipboard.writeText('node ask-llm.js \&quot;Ta question\&quot;'); this.textContent='Copié ✓'">Copier : poser une question</button>
 </div>
 
 <div class="grid">

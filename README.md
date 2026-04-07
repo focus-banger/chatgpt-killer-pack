@@ -1,4 +1,17 @@
-# 🔥 ChatGPT Killer Pack
+<div align="center">
+  <img src="logo.jpg" alt="Focus Banger" width="160" />
+
+  # 🔥 ChatGPT Killer Pack
+
+  **by [Focus Banger](https://github.com/focus-banger)**
+
+  ![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)
+  ![Free Forever](https://img.shields.io/badge/free-forever-blue.svg)
+  ![Providers](https://img.shields.io/badge/LLM%20providers-12-purple.svg)
+  ![Save](https://img.shields.io/badge/save-300%E2%82%AC%2Fyear-red.svg)
+</div>
+
+---
 
 > **Le pack qui remplace ton abonnement ChatGPT Plus à 25€/mois par 12 IA gratuites plus puissantes.**
 
